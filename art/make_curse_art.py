@@ -193,17 +193,19 @@ def banner():
     layer = Image.new("RGBA", (W, H), COPPER_LO + (0,)); layer.putalpha(light); img.alpha_composite(layer)
     scatter_paws(img, 34, 7, 0.04)
 
-    # the user's icon, cropped to its round medallion so it sits on the banner
+    # the user's icon, whole and square, with a soft copper glow and a drop shadow
     icon = Image.open(os.path.join(HERE, "icon.png")).convert("RGBA").resize((300, 300), Image.LANCZOS)
-    cm = Image.new("L", (300 * 4, 300 * 4), 0)
-    ImageDraw.Draw(cm).ellipse([14, 14, 1186, 1186], fill=255)
-    cm = cm.resize((300, 300), Image.LANCZOS)
-    icon.putalpha(cm)
+    ix, iy = 70, 50
     halo = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(halo).ellipse([60, 40, 380, 360], fill=150)
-    halo = halo.filter(ImageFilter.GaussianBlur(26))
+    ImageDraw.Draw(halo).rounded_rectangle([ix - 10, iy - 10, ix + 310, iy + 310], 18, fill=130)
+    halo = halo.filter(ImageFilter.GaussianBlur(22))
     layer = Image.new("RGBA", (W, H), COPPER + (0,)); layer.putalpha(halo); img.alpha_composite(layer)
-    img.alpha_composite(icon, (70, 50))
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rectangle([ix + 6, iy + 10, ix + 306, iy + 310], fill=200)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(8))
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); layer.putalpha(shadow); img.alpha_composite(layer)
+    img.alpha_composite(icon, (ix, iy))
+    ImageDraw.Draw(img).rectangle([ix - 1, iy - 1, ix + 300, iy + 300], outline=COPPER_LO + (255,), width=1)
 
     size = 108
     while ImageFont.truetype(SERIF, size).getbbox("FURBALL")[2] + 6 * 6 > 880 - 410 - 40:
