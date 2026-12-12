@@ -565,7 +565,7 @@ local TIMERS = {
     { key = "rake", spell = "Rake", fallbackIcon = "Interface\\Icons\\Ability_Druid_Disembowel" },
     { key = "shift", spell = "Shifting Power", fallbackIcon = "Interface\\Icons\\Ability_Druid_CatForm", option = "timerShift", default = true },
     -- Optional (Timers page), off by default.
-    { key = "ff", spell = "Faerie Fire (Feral)", fallbackIcon = "Interface\\Icons\\Spell_Nature_FaerieFire", option = "timerFF" },
+    { key = "ff", spell = "Faerie Fire", fallbackIcon = "Interface\\Icons\\Spell_Nature_FaerieFire", option = "timerFF" },
 }
 
 -- True while "Hide out of combat" has the timers faded out (never while unlocked).

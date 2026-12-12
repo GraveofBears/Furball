@@ -14,7 +14,7 @@ local SPELLS = {
     { key = "rip", spell = "Rip", name = "FurballCastRip" },
     { key = "rake", spell = "Rake", name = "FurballCastRake" },
     { key = "shift", spell = "Shifting Power", name = "FurballCastShift" },
-    { key = "ff", spell = "Faerie Fire (Feral)", name = "FurballCastFF" },
+    { key = "ff", spell = "Faerie Fire", name = "FurballCastFF" },
 }
 Cast.SPELLS = SPELLS
 local byKey, buttons = {}, {}
@@ -70,6 +70,11 @@ end
 -- so faded-out timers ("Hide out of combat") become clickable for the fight.
 local function Sync(entering)
     if not buttons.rip or InCombatLockdown() then return end
+    -- Cast with the spellbook's own name (known only after the spellbook scan).
+    for _, s in ipairs(SPELLS) do
+        local b, want = buttons[s.key], ns.CastName and ns.CastName(s.spell) or s.spell
+        if b and b:GetAttribute("spell") ~= want then b:SetAttribute("spell", want) end
+    end
     -- (not "ns.TimerIcons and ns.TimerIcons()": "and" keeps only the first return value)
     local icons, row
     if ns.TimerIcons then icons, row = ns.TimerIcons() end

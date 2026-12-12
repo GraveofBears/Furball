@@ -40,7 +40,7 @@ end
 function Coach.FFDuration()
     local o = ns.coach and tonumber(ns.coach.ffDuration) or 0
     if o and o > 0 then return o end
-    local s = ns.spells["Faerie Fire (Feral)"]
+    local s = ns.spells["Faerie Fire"]
     return (s and s.duration) or DEFAULT_FF
 end
 
@@ -262,7 +262,7 @@ local function OnCast(spellID)
 
     local key = TargetKey()
     if info.offensive then TouchTarget(key, now) end
-    -- Faerie Fire (Feral): just a timer on this target, from your own cast.
+    -- Faerie Fire: just a timer on this target, from your own cast.
     if info.debuff then timers[info.debuff][key] = now + Coach.FFDuration() end
 
     if info.gen then

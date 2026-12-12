@@ -79,7 +79,7 @@ ns.HELP = {
     ["Icon border"] = "Draws a border around each icon. It changes color to tell you things: Shifting Power ready, a bleed about to end, or a bleed down. Pick the colors on the Colors page.",
     ["Icon border thickness"] = "How thick the border around each timer icon is, in screen pixels. Every side is drawn the same width.",
     ["Hide out of combat"] = "Timers only show during a fight. While the HUD is unlocked they always show so you can move them. Click-to-cast and keys still work as soon as combat starts.",
-    ["Faerie Fire (Feral) timer"] = "Adds a Faerie Fire (Feral) timer. It costs no energy in Cat Form, so it's a filler for when you're waiting on energy; in raids it lowers the boss's armor for every physical attacker. Timed from your own casts only: if another druid applies it, Furball can't see that in combat.",
+    ["Faerie Fire timer"] = "Adds a Faerie Fire timer. It costs no energy or mana in Cat Form, so it's a free filler while you wait on energy (it still uses a global cooldown). In raids it lowers the boss's armor for every physical attacker. Timed from your own casts only: if another druid applies it, Furball can't see that in combat.",
     ["Only show when applied"] = "Rip, Rake and Faerie Fire only show while they're on your target (Shifting Power has its own option). A hidden timer keeps its spot, so the row doesn't jump around. If one falls off mid-fight it stays up with the red ! until you reapply it. While the HUD is unlocked they always show so you can move them.",
     ["Shifting Power: only show when ready"] = "Shifting Power only shows when it's off cooldown and ready to use. It keeps its spot, so the row doesn't jump around. While the HUD is unlocked it always shows so you can move it.",
     ["Warning time"] = "How many seconds before Rip, Rake or Faerie Fire falls off the timer warns you: gold border, and a blink if that's on. 0 turns the warning off.",
@@ -114,7 +114,7 @@ ns.HELP = {
     ["Shifting Power below energy"] = "Shifting Power counts as well-timed when you use it below this much energy. It gives 40 energy and you cap at 100, so 50 or less wastes none. Also moves the line on the energy bar.",
     ["Rip duration"] = "How long Rip lasts. 0 reads it from your spellbook (12 sec on Forever). Only change it if the Rip timer is clearly wrong.",
     ["Rake duration"] = "How long Rake lasts. 0 reads it from your spellbook. Only change it if the Rake timer is clearly wrong.",
-    ["Faerie Fire duration"] = "How long Faerie Fire (Feral) lasts. 0 reads it from your spellbook. Only change it if the timer is clearly wrong.",
+    ["Faerie Fire duration"] = "How long Faerie Fire lasts. 0 reads it from your spellbook. Only change it if the timer is clearly wrong.",
     ["Shifting Power cooldown"] = "Shifting Power's cooldown. 0 reads it from the game (8 sec, shorter with Improved Shifting Power). Only change it if the timer is clearly wrong.",
 
     -- Settings page (profiles)

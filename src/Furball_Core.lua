@@ -131,6 +131,9 @@ ns.TRACK = {
     ["Rip"]              = { finisher = true, offensive = true, dot = "rip" },
     ["Ferocious Bite"]   = { finisher = true, offensive = true },
     ["Shifting Power"]   = { shift = true },
+    -- Forever's spellbook (and cast events) call it plain "Faerie Fire"; other clients have a
+    -- "Faerie Fire (Feral)". Both feed the one Faerie Fire timer (see ns.SPELL_ALIAS).
+    ["Faerie Fire"]         = { offensive = true, debuff = "ff" },
     ["Faerie Fire (Feral)"] = { offensive = true, debuff = "ff" },
     ["Cat Form"]         = { form = true },
 }
@@ -202,9 +205,18 @@ local function ParseCooldown(lines)
     return nil
 end
 
+-- Spellbook names that are stored under another name. The Feral version wins when a
+-- spellbook has both, since it's the one you can cast in Cat Form there.
+ns.SPELL_ALIAS = { ["Faerie Fire (Feral)"] = "Faerie Fire" }
+
 local function RecordSpell(name, id)
     if not name or not id or not ns.TRACK[name] then return end
+    local key = ns.SPELL_ALIAS[name] or name
+    local had = ns.spells[key]
+    if key == name and had and had.name and had.name ~= name then return end
+    name, key = key, name   -- name: where it's stored; key: what the spellbook calls it
     local s = ns.spells[name] or {}
+    s.name = key
     -- Keep the highest-rank id (spellbook lists the top rank last on vanilla-style books).
     s.id = id
     s.icon = SpellIcon(id) or s.icon
@@ -258,6 +270,12 @@ end
 
 function ns.Known(name)
     return ns.spells[name] ~= nil
+end
+
+-- The name to cast with: what your spellbook calls it (e.g. "Faerie Fire (Feral)").
+function ns.CastName(name)
+    local s = ns.spells[name]
+    return (s and s.name) or name
 end
 
 -- Remaining cooldown from the game, only when it is not hidden. Returns readyAt or nil.

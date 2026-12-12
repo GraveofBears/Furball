@@ -42,7 +42,7 @@ spell, stat and gear data read outside combat. Nothing is estimated.
      nameplate or health bar, or anywhere you drag them.
    - Text: any font, outline style, shadow, size, placement.
    - Timers: size, spacing, side, nudge, numbers, swipe, border, zoom, hide out of combat.
-   - Optional Faerie Fire (Feral) timer (off by default; from your own casts only).
+   - Optional Faerie Fire timer (off by default; from your own casts only).
    - Only show when applied (Rip/Rake/Faerie Fire); Shifting Power on/off, or only when ready.
    - Warning time: gold border and blink before a debuff falls off; a fallen-off debuff keeps its red ! mid-fight.
    - Energy, mana and combo points (these work in combat even though the numbers are hidden).

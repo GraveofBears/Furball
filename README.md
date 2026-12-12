@@ -93,7 +93,7 @@ Each piece can go on any side, with nudge sliders and its own scale. It can show
 
 ![Timers, Clicks & Hotkeys](curseforge/header-timers.png)
 
-**Rip**, **Rake**, **Shifting Power**, and an optional **Faerie Fire (Feral)** timer.
+**Rip**, **Rake**, **Shifting Power**, and an optional **Faerie Fire** timer (it's free in Cat Form, a handy filler while you wait on energy).
 
 - Countdown numbers, clock swipe, borders and zoom
 - **Warning time:** a gold border and a **blink** just before a bleed falls off
