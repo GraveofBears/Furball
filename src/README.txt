@@ -1,4 +1,4 @@
-FURBALL - CLAWS & EFFECT v2.7.3
+FURBALL - CLAWS & EFFECT v1.0.0
 By Gravebear
 For WoW Forever (client 1.60.1 / Interface 16001)
 

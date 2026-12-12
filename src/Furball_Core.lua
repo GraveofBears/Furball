@@ -3,7 +3,7 @@
 -- Everything here reads them defensively: a secret or missing value comes back as nil.
 local ADDON, ns = ...
 ns.ADDON = ADDON
-ns.VERSION = (FurballConfig and FurballConfig.version) or "2.0.0"
+ns.VERSION = (FurballConfig and FurballConfig.version) or "1.0.0"
 
 -------------------------------------------------------------------------------
 -- Secret-safe helpers
