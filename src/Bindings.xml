@@ -1,0 +1,6 @@
+<Bindings>
+	<Binding name="CLICK FurballCastRip:LeftButton" header="FURBALL" category="ADDONS"/>
+	<Binding name="CLICK FurballCastRake:LeftButton" category="ADDONS"/>
+	<Binding name="CLICK FurballCastShift:LeftButton" category="ADDONS"/>
+	<Binding name="CLICK FurballCastFF:LeftButton" category="ADDONS"/>
+</Bindings>

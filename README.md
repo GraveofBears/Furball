@@ -1,0 +1,163 @@
+![Furball - Claws & Effect](curseforge/furball-banner.png)
+
+> **Your cat has been playing badly. Furball knows. Furball will tell you.**
+>
+> A feral cat druid coach, gear checker and HUD built for **WoW Forever** (client 1.60.1).
+
+**Furball watches every fight you have in Cat Form.** Afterwards it tells you what went right, what fell off, and what to fix next time. Meanwhile it keeps your energy, combo points and bleeds right where your eyes are, and tells you whether that shiny drop is actually a cat upgrade.
+
+![](curseforge/divider.png)
+
+![Honest by Design](curseforge/header-honest.png)
+
+Forever hides **energy, mana and buffs** from addons during combat, and blocks the **combat log**. Lots of addons quietly guess their way around that.
+
+**Furball doesn't guess.** It only shows what it can really see:
+
+- Your own casts
+- Combo points
+- Spell, stat and gear data read outside combat
+
+Nothing is estimated, so **you can trust every number it shows you.**
+
+![The Litter Box](curseforge/header-litterbox.png)
+
+After a fight, **left-click the HUD or the minimap button**, or type `/furball report`. Then see what your cat left behind.
+
+| What it checks | Why it matters |
+|---|---|
+| **Rip & Rake uptime** | How long your bleeds were actually ticking on your main target |
+| **Clipped bleeds** | Re-casting Rip or Rake while it was still running wastes energy |
+| **Weak Rips** | Rips cast with fewer than 5 combo points |
+| **Shifting Power** | Casts used vs casts possible, and how long it sat ready |
+| **Powershifts** | How often you re-cast Cat Form in combat |
+| **History** | Your last 10 fights, kept between sessions |
+
+**Coach tips** grade you against the feral priority list pinned in the feral Discord:
+
+1. **Shifting Power** on cooldown, below 50 energy
+2. **Rip** at 5 combo points, and never clip it
+3. **Rake**, and never clip it
+4. **Shred** (or Claw) to spend spare energy
+
+Only fights where you used a cat ability count. Getting jumped while you're travelling won't clutter your history.
+
+![The Catwalk](curseforge/header-catwalk.png)
+
+**Every item tooltip tells you straight away:**
+
+> **CAT UPGRADE** · **Cat downgrade** · **Not cat gear** · **Druids can't use this**
+
+...plus the **EP change**, the **% change**, and exactly which stats go up or down compared to what you're wearing.
+
+The **Gear tab** (`/furball gear`) shows:
+
+- **Hit and expertise** against their caps
+- **Which stat to chase next**
+- **Your gear ranked by EP**
+- **Upgrades already sitting in your bags**
+
+Stat weights start from the pinned **Phase 1 Cat** Pawn string. You can paste in a newer one any time, and stats you've already capped count as zero.
+
+![The HUD](curseforge/header-hud.png)
+
+Three separate pieces: **bars**, **combo points** and **timers**. **Unlock and drag** each one anywhere, or **attach** it to:
+
+- the screen, or the bars
+- your target frame or its health bar
+- your player frame
+- **your target's floating nameplate** (Blizzard, ElvUI, SUF, or any nameplate with a health bar)
+
+Each piece can go on any side, with nudge sliders and its own scale. It can show **always**, **only in Cat Form** or **only in combat**, fade out of combat, and be click-through.
+
+**Bars**
+
+- Energy and mana that **keep working in combat** even though Forever hides the numbers
+- Any bar texture, including **ElvUI and SharedMedia** ones
+- Four layouts, gradients, reverse fill, gaps, padding, borders and empty-bar colors
+- A **purple line** at your Shifting Power energy threshold
+- **POISED** when you're at full energy out of combat
+
+**Combo points**
+
+![41 combo point shapes](curseforge/shapes.png)
+
+- **41 shapes**, including 37 hand-drawn icons: cat faces, paws, claws, fish bones, yarn balls, mice and more
+- Any color, size and spacing; vertical or reversed; gradients
+- A special **5-point color**, a **pulse at 5**, and hidden at 0
+- They **stretch to match your bars** by default, or sit right on **your target's nameplate**
+
+**Text:** any font, outline, shadow, size and placement.
+
+> **Every single setting has a little ? next to it.** Hover it to see what it does.
+
+![Timers, Clicks & Hotkeys](curseforge/header-timers.png)
+
+**Rip**, **Rake**, **Shifting Power**, and an optional **Faerie Fire (Feral)** timer.
+
+- Countdown numbers, clock swipe, borders and zoom
+- **Warning time:** a gold border and a **blink** just before a bleed falls off
+- A **red !** when a bleed drops mid-fight
+- Shifting Power **glows purple** when it's ready
+- **Only show when applied** for debuffs, and **only show when ready** for Shifting Power
+- **Hide out of combat**, if you only want them in a fight
+
+**Click a timer to cast that spell**, just like an action button.
+
+**Give each timer its own hotkey.** Set it in Furball's options or in *Key Bindings → AddOns → Furball*.
+
+- Furball **warns you** before taking a key something else already uses; press the key again to take it anyway
+- **Backspace** clears a key, and **Clear All Furball Keys** resets them all
+- Your keys **show on the timers** like on action bars, and **come back every time you log in**
+
+![Profiles & Sharing](curseforge/header-profiles.png)
+
+- Share one setup across **all your characters**, or give a character **its own**
+- Switch, create, copy, reset and delete profiles
+- **Export** your setup as a text string to share, and **Import** a friend's
+
+Your fight history always stays with each character.
+
+![Minimap Button](curseforge/header-minimap.png)
+
+- Works with **square and custom minimaps** and **minimap button collectors** (it uses LibDBIcon, like Questie)
+- Recolor it to match your UI
+- **Click it and the cat coughs up a hairball.** You'll see.
+
+![Slash Commands](curseforge/header-commands.png)
+
+| Command | What it does |
+|---|---|
+| `/furball config` | Options (or **right-click** the HUD or minimap button) |
+| `/furball report` | Your last fight in The Litter Box |
+| `/furball history` | Your saved fights |
+| `/furball gear` | Gear review |
+| `/furball hud` | Show or hide the HUD |
+| `/furball minimap` | Show or hide the minimap button |
+| `/furball anchors` | Lists which frames Furball can attach to |
+
+![](curseforge/divider.png)
+
+### Good to know
+
+- Bleed timers start when you cast, so a **dodged Rip still counts** as applied.
+- Faerie Fire is timed from **your own casts only**. If another druid keeps it up, Furball can't see theirs during combat.
+- Set bonuses and on-use trinket effects **aren't part of the EP math**.
+- Clicking a timer to cast doesn't work while timers sit on a **nameplate**, because nameplates move during combat and the click areas can't follow. **Hotkeys always work.**
+
+### Libraries
+
+Furball bundles these, each under its own license: LibStub, CallbackHandler-1.0, LibDataBroker-1.1, LibDBIcon-1.0, AceDB-3.0, LibSharedMedia-3.0, LibDeflate.
+
+![](curseforge/divider.png)
+
+**Made by Gravebear.** Found a bug or have an idea? Leave a comment. The cat is listening.
+
+## Install
+
+1. Download the latest release (or this repo) and copy the `src` folder into
+   `World of Warcraft/_forever_/Interface/AddOns/`, renamed to `Furball`.
+2. Restart WoW, then type `/furball config`.
+
+The CurseForge page text is in [CURSEFORGE.md](CURSEFORGE.md); its art is built by
+[art/make_curse_art.py](art/make_curse_art.py).
