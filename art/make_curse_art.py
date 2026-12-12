@@ -193,19 +193,9 @@ def banner():
     layer = Image.new("RGBA", (W, H), COPPER_LO + (0,)); layer.putalpha(light); img.alpha_composite(layer)
     scatter_paws(img, 34, 7, 0.04)
 
-    # the user's icon, whole and square, with a soft copper glow and a drop shadow
-    icon = Image.open(os.path.join(HERE, "icon.png")).convert("RGBA").resize((300, 300), Image.LANCZOS)
-    ix, iy = 70, 50
-    halo = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(halo).rounded_rectangle([ix - 10, iy - 10, ix + 310, iy + 310], 18, fill=130)
-    halo = halo.filter(ImageFilter.GaussianBlur(22))
-    layer = Image.new("RGBA", (W, H), COPPER + (0,)); layer.putalpha(halo); img.alpha_composite(layer)
-    shadow = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(shadow).rectangle([ix + 6, iy + 10, ix + 306, iy + 310], fill=200)
-    shadow = shadow.filter(ImageFilter.GaussianBlur(8))
-    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); layer.putalpha(shadow); img.alpha_composite(layer)
-    img.alpha_composite(icon, (ix, iy))
-    ImageDraw.Draw(img).rectangle([ix - 1, iy - 1, ix + 300, iy + 300], outline=COPPER_LO + (255,), width=1)
+    # Furball's own cat head (the addon logo), in copper metal with a warm glow
+    head = mask(CATHEAD, 290)
+    paste_metal(img, head, (84, (H - head.height) // 2 + 6), glow=16, outline=2)
 
     size = 108
     while ImageFont.truetype(SERIF, size).getbbox("FURBALL")[2] + 6 * 6 > 880 - 410 - 40:
