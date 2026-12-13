@@ -182,7 +182,6 @@ FurballConfig = {
         tooltipNotCat = true,       -- "Not cat gear" / "Druids can't use this" lines
         tooltipShiftOnly = false,   -- only while holding Shift
         tooltipCompact = false,     -- one line, no label
-        tooltipLabel = true,        -- "Furball" prefix
         tooltipRank = true,         -- bar: how it ranks against the best you own
         countEnchants = true,       -- permanent enchants count toward EP
         hitCap = 8,                 -- % melee hit vs raid bosses (Icy Veins, Forever)

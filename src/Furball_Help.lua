@@ -135,7 +135,6 @@ ns.HELP = {
     ["Say \"Not cat gear\" / \"Druids can't use this\""] = "Labels items that have no cat stats (like Intellect gear) or that druids can't equip (plate, mail, shields, and so on). Turn off to leave those tooltips alone.",
     ["Only while holding Shift"] = "Only adds the Furball lines while you hold Shift, to keep tooltips short the rest of the time.",
     ["Compact (one short line)"] = "Shrinks the Furball text to one short line, like \"Cat +12.4\". Drops the box and the stat list.",
-    ["\"Furball\" label at the start"] = "Starts the tooltip line with the word Furball so you know where it came from.",
     ["Hit cap"] = "Your hit chance where extra hit stops helping. Once you reach it, hit counts as 0 in EP. 8% is the cap against raid bosses.",
     ["Expertise cap"] = "Your expertise where extra expertise stops helping. Once you reach it, expertise counts as 0 in EP. 6.5% removes dodge when you attack from behind.",
 }

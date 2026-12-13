@@ -563,7 +563,7 @@ local function OnTooltipItem(tooltip)
     if not link then return end
     local equipLoc = ItemInfo(link)
     if not equipLoc or not LOC_SLOTS[equipLoc] then return end
-    local tag = G.tooltipLabel ~= false and "|cffff8c24Furball|r " or ""
+    local tag = Logo() .. " "
     if not Gear.UsableByDruid(link) then
         if G.tooltipNotCat ~= false then tooltip:AddLine(tag .. "|cff8e93a2Druids can't use this.|r") end
         return
@@ -605,8 +605,7 @@ local function OnTooltipItem(tooltip)
     -- A blank line first, so the box doesn't sit right under the price lines.
     tooltip:AddLine(" ")
     local first = tooltip:NumLines() + 1
-    local brand = G.tooltipLabel ~= false and "|cffffae49Furball|r  " or ""
-    tooltip:AddDoubleLine(Logo() .. " " .. brand .. verdict, string.format("|cffffffff%.1f|r |cff8e93a2EP|r", ep))
+    tooltip:AddDoubleLine(Logo() .. " " .. verdict, string.format("|cffffffff%.1f|r |cff8e93a2EP|r", ep))
 
     -- Change vs what you're wearing.
     if d then
