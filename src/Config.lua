@@ -2,7 +2,7 @@
 -- Saved settings are stored per character in FurballDB.
 
 FurballConfig = {
-    version = "1.0.2",
+    version = "1.0.3",
     subtitle = "Claws & Effect",
 
     -- Legacy glow defaults kept only so old saved variables don't error.

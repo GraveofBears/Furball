@@ -316,7 +316,10 @@ end)
 
 ns.On("PLAYER_TARGET_CHANGED", function()
     targetGen = targetGen + 1
-    OnComboUpdate()
+    -- A new target isn't "points spent": just take the new count, so a Rip right after
+    -- switching isn't graded with the old mob's points.
+    local cp = ns.Combo()
+    if cp then lastCP = cp end
     if Coach.onUpdate then Coach.onUpdate() end
 end)
 

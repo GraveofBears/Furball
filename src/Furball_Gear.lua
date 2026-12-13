@@ -602,6 +602,8 @@ local function OnTooltipItem(tooltip)
     elseif d and d >= 0.05 then verdict, accent = "|cff66ff99CAT UPGRADE|r", C_GREEN
     elseif d and d <= -0.05 then verdict, accent = "|cffff6655Cat downgrade|r", C_RED
     else verdict, accent = "|cffffc34dCat gear|r", C_GOLD end
+    -- A blank line first, so the box doesn't sit right under the price lines.
+    tooltip:AddLine(" ")
     local first = tooltip:NumLines() + 1
     local brand = G.tooltipLabel ~= false and "|cffffae49Furball|r  " or ""
     tooltip:AddDoubleLine(Logo() .. " " .. brand .. verdict, string.format("|cffffffff%.1f|r |cff8e93a2EP|r", ep))

@@ -3,7 +3,7 @@
 -- Everything here reads them defensively: a secret or missing value comes back as nil.
 local ADDON, ns = ...
 ns.ADDON = ADDON
-ns.VERSION = (FurballConfig and FurballConfig.version) or "1.0.2"
+ns.VERSION = (FurballConfig and FurballConfig.version) or "1.0.3"
 
 -------------------------------------------------------------------------------
 -- Secret-safe helpers
@@ -88,7 +88,46 @@ function ns.MaxEnergy()
     return ns.maxEnergy
 end
 
+-------------------------------------------------------------------------------
+-- Combo points belong to the mob you built them on. The game's player-side count only
+-- resets once you hit something else, so right after a target switch it still holds the
+-- old mob's points. Furball remembers which target your last combo point ability hit and
+-- shows 0 on any other target, and on friendlies or no target at all.
+-------------------------------------------------------------------------------
+local cpTargetGen, cpOwner, cpLastTarget = 0, nil, nil
+
+local function Bool(fn, ...)
+    if not fn then return nil end
+    local ok, v = pcall(fn, ...)
+    if ok and type(v) == "boolean" and not ns.IsSecret(v) then return v end
+    return nil
+end
+
+local function TargetGUID()
+    if not UnitGUID then return nil end
+    local ok, guid = pcall(UnitGUID, "target")
+    return ok and ns.SafeString(guid) or nil
+end
+
+-- Which target this is: the switch count (always known) plus its GUID when readable
+-- (GUIDs can be hidden in combat, so the count is what holds within one targeting).
+local function CurrentTarget()
+    if Bool(UnitExists, "target") == false then return nil end
+    return { gen = cpTargetGen, guid = TargetGUID() }
+end
+
+-- false when your combo points can't be on the current target.
+function ns.ComboOnTarget()
+    if Bool(UnitExists, "target") == false then return false end
+    if Bool(UnitCanAttack, "player", "target") == false then return false end
+    if cpOwner == nil then return true end   -- not seen yet: trust the game
+    if cpOwner.gen == cpTargetGen then return true end
+    local guid = TargetGUID()
+    return (guid ~= nil and cpOwner.guid ~= nil and guid == cpOwner.guid) or false
+end
+
 function ns.RawCombo()
+    if not ns.ComboOnTarget() then return 0 end
     local v = ns.RawPower(POWER_COMBO)
     if v ~= nil then return v end
     if GetComboPoints then
@@ -627,3 +666,18 @@ ns.Command("anchors", function()
         ns.Print(kind .. ": " .. (f and desc or "|cffff6666not found|r"))
     end
 end, "Show which unit frames Furball can attach to")
+
+-- Combo point owner (see ns.ComboOnTarget). Registered here, before the HUD and coach,
+-- so they read the right count in the same event.
+ns.On("PLAYER_TARGET_CHANGED", function()
+    -- First switch since loading: the points we can see belong to the target we just left.
+    if cpOwner == nil and cpLastTarget then cpOwner = cpLastTarget end
+    cpTargetGen = cpTargetGen + 1
+    cpLastTarget = CurrentTarget()
+end)
+ns.On("PLAYER_ENTERING_WORLD", function() cpLastTarget = CurrentTarget() end)
+ns.On("UNIT_SPELLCAST_SUCCEEDED", function(_, unit, _, spellID)
+    if unit ~= "player" then return end
+    local info = ns.TRACK[ns.SpellName(spellID) or ""]
+    if info and (info.gen or info.finisher) then cpOwner = CurrentTarget() end
+end)
