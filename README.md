@@ -92,6 +92,7 @@ Each piece can go on any side, with nudge sliders and its own scale. It can show
 - **41 shapes**, including 37 hand-drawn icons: cat faces, paws, claws, fish bones, yarn balls, mice and more
 - Any color, size and spacing; vertical or reversed; gradients
 - A special **5-point color**, a **pulse at 5**, and hidden at 0
+- They **follow your target**: a new or friendly target shows 0, and tabbing back shows that mob's points again
 - They **stretch to match your bars** by default, or sit right on **your target's nameplate**
 
 **Text:** any font, outline, shadow, size and placement.
@@ -149,7 +150,7 @@ Your fight history always stays with each character.
 
 - Bleed timers start when you cast, so a **dodged Rip still counts** as applied.
 - Faerie Fire is timed from **your own casts only**. If another druid keeps it up, Furball can't see theirs during combat.
-- Set bonuses and on-use trinket effects **aren't part of the EP math**.
+- Set bonuses, on-use and on-hit effects **aren't part of the EP math**. The tooltip lists them under *Not counted*.
 - Clicking a timer to cast doesn't work while timers sit on a **nameplate**, because nameplates move during combat and the click areas can't follow. **Hotkeys always work.**
 
 ### Libraries
