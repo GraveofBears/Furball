@@ -2,7 +2,7 @@
 ## Title: Furball - Claws & Effect
 ## Notes: Cat druid coach for WoW Forever: post-fight review (Rip/Rake uptime, clipping, Shifting Power), cat gear EP and upgrades, compact HUD with bleed timers.
 ## Author: Gravebear
-## Version: 1.0.3
+## Version: 1.0.2
 ## OptionalDeps: LibSharedMedia-3.0, ElvUI
 ## IconTexture: Interface\AddOns\Furball\Media\logo
 ## SavedVariables: FurballProfiles
