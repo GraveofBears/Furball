@@ -1134,7 +1134,6 @@ local function CreateOptionsWindow()
         IToggle(pHUD, "Mana bar", "showMana", RIGHT)
         IToggle(pHUD, "Combo points", "showCombo", LEFT)
         IToggle(pHUD, "Numbers on the bars", "showBarText", RIGHT)
-        IToggle(pHUD, "Rage bar in Bear Form", "showRage", LEFT)
         IToggle(pHUD, "POISED label (full energy, out of combat)", "showPoised", LEFT)
         IToggle(pHUD, "SHIFT READY label (when timers are off)", "showShiftingPower", RIGHT)
         Toggle(pHUD, "Energy as % (out of combat)",
@@ -1143,6 +1142,7 @@ local function CreateOptionsWindow()
         Toggle(pHUD, "Exact mana number (out of combat)",
             function() return IntelDB().manaExact ~= false end,
             function(v) IntelDB().manaExact = v; RefreshIntel() end, RIGHT)
+        IToggle(pHUD, "Rage bar in Bear Form (shows in the energy bar's spot)", "showRage")
 
         Section(pHUD, "Moving Things")
         Note(pHUD, "The bars, combo points and timers are three separate frames. Unlock, then drag any of them. Dragging one that's attached to something detaches it to the screen. Each one's attach settings are on its own page (Bars, Combo Points, Timers).")
