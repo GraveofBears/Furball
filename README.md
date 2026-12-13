@@ -48,7 +48,13 @@ Only fights where you used a cat ability count. Getting jumped while you're trav
 
 > **CAT UPGRADE** · **Cat downgrade** · **Not cat gear** · **Druids can't use this**
 
-...plus the **EP change**, the **% change**, and exactly which stats go up or down compared to what you're wearing.
+...all in a neat framed box on the tooltip:
+
+- the **EP change** and **% change**, and what it's compared against
+- a **bar** showing how it ranks against the best you own for that slot
+- **each stat that goes up or down**, one per line, in green or red
+- **enchants and green "Equip:" bonuses counted** (+% crit, +% hit, attack power), so the comparison is what you'd really gain or lose
+- anything EP can't price honestly, like **Crusader** or **attack power vs Giants**, listed under *Not counted* instead of guessed
 
 The **Gear tab** (`/furball gear`) shows:
 

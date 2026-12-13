@@ -1,4 +1,4 @@
-FURBALL - CLAWS & EFFECT v1.0.1
+FURBALL - CLAWS & EFFECT v1.0.2
 By Gravebear
 For WoW Forever (client 1.60.1 / Interface 16001)
 
@@ -20,7 +20,9 @@ spell, stat and gear data read outside combat. Nothing is estimated.
 
 2. The Catwalk - cat gear (item tooltips, Gear tab in The Litter Box, /furball gear)
    - Every item tooltip says CAT UPGRADE / Cat downgrade / Not cat gear / Druids can't use this,
-     with the EP change, % change, and the stat changes vs what you're wearing.
+     in a framed box: EP change and %, a bar ranking it against the best you own for that slot,
+     and each stat change on its own line. Enchants and green "Equip:" bonuses (+% crit, +% hit,
+     attack power) count; procs like Crusader and "vs Giants" bonuses are listed as Not counted.
    - Gear tab: hit and expertise vs caps, what stat to look for next, your gear by EP,
      and upgrades sitting in your bags.
    - Weights: the pinned "Phase 1 Cat" Pawn string by default. Paste a new one in

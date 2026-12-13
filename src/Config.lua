@@ -2,7 +2,7 @@
 -- Saved settings are stored per character in FurballDB.
 
 FurballConfig = {
-    version = "1.0.1",
+    version = "1.0.2",
     subtitle = "Claws & Effect",
 
     -- Legacy glow defaults kept only so old saved variables don't error.
@@ -178,6 +178,8 @@ FurballConfig = {
         tooltipShiftOnly = false,   -- only while holding Shift
         tooltipCompact = false,     -- one line, no label
         tooltipLabel = true,        -- "Furball" prefix
+        tooltipRank = true,         -- bar: how it ranks against the best you own
+        countEnchants = true,       -- permanent enchants count toward EP
         hitCap = 8,                 -- % melee hit vs raid bosses (Icy Veins, Forever)
         expertiseCap = 6.5,         -- % dodge removed by expertise (attacking from behind)
         weightsName = "Phase 1 Cat",
