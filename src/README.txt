@@ -51,6 +51,7 @@ spell, stat and gear data read outside combat. Nothing is estimated.
    - Rip / Rake / Shifting Power timer icons under the bar. A red ! means a bleed is down
      mid-fight. Shifting Power glows purple when ready and dims while you're above 50 energy.
    - Purple line on the energy bar at the Shifting Power threshold.
+   - Optional rage bar in Bear Form, in the energy bar's spot, with its own color.
    - POISED (full energy, out of combat).
 
 SLASH COMMANDS

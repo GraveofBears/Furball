@@ -392,11 +392,17 @@ local function UpdateMover(frame)
 end
 
 -- Shared "when to show" rule for all three frames.
+-- Bear Form with "Rage bar in Bear Form" on: the energy bar shows rage instead.
+local function RageMode()
+    return intel and intel.showRage and not ns.IsCat() and ns.IsBear() or false
+end
+
 local function VisibleNow()
     if not intel.enabled or not intel.hudEnabled then return false end
     if not intel.locked then return true end
     local v = intel.visibility or "always"
-    local cat, combat = ns.IsCat(), ns.InCombat()
+    -- The "Cat Form" choices count Bear Form too while the rage bar is on.
+    local cat, combat = ns.IsCat() or RageMode(), ns.InCombat()
     if v == "cat" then return cat end
     if v == "combat" then return combat end
     if v == "catcombat" then return cat and combat end
@@ -790,7 +796,7 @@ local function LayoutEnergyTicks(height)
 end
 
 local function LayoutShiftMarker(height)
-    if not (intel.showShiftMarker and energyBar:IsShown() and ns.Known("Shifting Power")) then
+    if not (intel.showShiftMarker and energyBar:IsShown() and ns.Known("Shifting Power")) or RageMode() then
         shiftMarker:Hide()
         return
     end
@@ -808,7 +814,7 @@ end
 
 local function LayoutBars(width, height)
     local layout = intel.barLayout or "stacked"
-    local showE = intel.showEnergy and ns.IsCat()
+    local showE = intel.showEnergy and (ns.IsCat() or RageMode())
     local showM = intel.showMana and layout ~= "energyOnly"
     local pad = math.max(0, math.min(8, tonumber(intel.barPad) or 2))
     local gap = math.max(0, math.min(12, tonumber(intel.barGap) or 2))
@@ -917,9 +923,14 @@ local function UpdateBars()
     LayoutBars(width, height)
 
     local isCat = ns.IsCat()
-    StyleBar(energyBar, intel.energyColor, intel.energyAlpha, intel.energyColor2, intel.energyAlpha2, P.energy, { 1, 0.42, 0.1 })
+    local rage = RageMode()
+    if rage then
+        StyleBar(energyBar, intel.rageColor, intel.rageAlpha, intel.rageColor2, intel.rageAlpha2, { 0.86, 0.14, 0.12 }, { 1, 0.38, 0.22 })
+    else
+        StyleBar(energyBar, intel.energyColor, intel.energyAlpha, intel.energyColor2, intel.energyAlpha2, P.energy, { 1, 0.42, 0.1 })
+    end
     StyleBar(manaBar, intel.manaColor, intel.manaAlpha, intel.manaColor2, intel.manaAlpha2, P.mana, { 0.08, 0.22, 0.65 })
-    if energyBar:IsShown() then SyncBar(energyBar, ns.POWER_ENERGY) end
+    if energyBar:IsShown() then SyncBar(energyBar, rage and ns.POWER_RAGE or ns.POWER_ENERGY) end
     if manaBar:IsShown() then SyncBar(manaBar, ns.POWER_MANA) end
 
 
@@ -934,7 +945,10 @@ local function UpdateBars()
     manaNum:SetShown(showNums and manaBar:IsShown())
     PlaceText(energyNum, energyBar, intel.energyTextPos)
     PlaceText(manaNum, manaBar, intel.manaTextPos)
-    if energyNum:IsShown() then SetPowerText(energyNum, ns.POWER_ENERGY, intel.energyAsPercent ~= false) end
+    if energyNum:IsShown() then
+        if rage then SetPowerText(energyNum, ns.POWER_RAGE, false)
+        else SetPowerText(energyNum, ns.POWER_ENERGY, intel.energyAsPercent ~= false) end
+    end
     if manaNum:IsShown() then SetPowerText(manaNum, ns.POWER_MANA, intel.manaExact == false) end
 
     hudText:ClearAllPoints()

@@ -83,6 +83,7 @@ Each piece can go on any side, with nudge sliders and its own scale. It can show
 - Four layouts, gradients, reverse fill, gaps, padding, borders and empty-bar colors
 - A **purple line** at your Shifting Power energy threshold
 - **POISED** when you're at full energy out of combat
+- Optional **rage bar in Bear Form**, in the energy bar's spot with its own color
 
 **Combo points**
 

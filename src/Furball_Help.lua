@@ -91,6 +91,9 @@ ns.HELP = {
 
     -- Colors page
     ["Color: Energy bar"] = "Color of the energy bar. Click to pick a color and opacity.",
+    ["Rage bar in Bear Form"] = "In Bear Form the energy bar shows your rage instead, in the same spot and size, with its own color (Colors page). \"Only in Cat Form\" visibility counts Bear Form too while this is on. Combo points and timers stay Cat Form only.",
+    ["Color: Rage bar"] = "Color of the rage bar (Bear Form, when \"Rage bar in Bear Form\" is on). Click to pick a color and opacity.",
+    ["Color: Rage bar - gradient end"] = "The color the rage bar fades to when Gradient fill is on (Bars page).",
     ["Color: Energy bar - gradient end"] = "The color the energy bar fades to when Gradient fill is on (Bars page).",
     ["Color: Mana bar"] = "Color of the mana bar.",
     ["Color: Mana bar - gradient end"] = "The color the mana bar fades to when Gradient fill is on (Bars page).",

@@ -1134,6 +1134,7 @@ local function CreateOptionsWindow()
         IToggle(pHUD, "Mana bar", "showMana", RIGHT)
         IToggle(pHUD, "Combo points", "showCombo", LEFT)
         IToggle(pHUD, "Numbers on the bars", "showBarText", RIGHT)
+        IToggle(pHUD, "Rage bar in Bear Form", "showRage", LEFT)
         IToggle(pHUD, "POISED label (full energy, out of combat)", "showPoised", LEFT)
         IToggle(pHUD, "SHIFT READY label (when timers are off)", "showShiftingPower", RIGHT)
         Toggle(pHUD, "Energy as % (out of combat)",
@@ -1332,6 +1333,8 @@ local function CreateOptionsWindow()
         end
         Row("Energy bar", "energyColor", "energyAlpha")
         Row("Energy bar - gradient end", "energyColor2", "energyAlpha2")
+        Row("Rage bar", "rageColor", "rageAlpha")
+        Row("Rage bar - gradient end", "rageColor2", "rageAlpha2")
         Row("Mana bar", "manaColor", "manaAlpha")
         Row("Mana bar - gradient end", "manaColor2", "manaAlpha2")
         Row("Empty part of the bars", "emptyColor", "emptyAlpha")
@@ -1349,12 +1352,12 @@ local function CreateOptionsWindow()
         Row("Background", "bgColor", "opacity")
         ActionButton(pColors, "Reset All Colors", function()
             local d = IntelDB()
-            for _, k in ipairs({ "energyColor", "energyColor2", "manaColor", "manaColor2", "emptyColor", "cpColor",
+            for _, k in ipairs({ "energyColor", "energyColor2", "rageColor", "rageColor2", "manaColor", "manaColor2", "emptyColor", "cpColor",
                 "cpFullColor", "socketColor", "shiftMarkerColor", "textColor", "outlineColor", "bgColor", "logoColor",
                 "timerBorderColor", "timerReadyColor", "timerEndingColor", "timerDownColor" }) do
                 d[k] = Copy(D[k])
             end
-            for _, k in ipairs({ "energyAlpha", "energyAlpha2", "manaAlpha", "manaAlpha2", "emptyAlpha", "cpAlpha",
+            for _, k in ipairs({ "energyAlpha", "energyAlpha2", "rageAlpha", "rageAlpha2", "manaAlpha", "manaAlpha2", "emptyAlpha", "cpAlpha",
                 "cpFullAlpha", "socketAlpha", "shiftMarkerAlpha", "textAlpha", "outlineAlpha", "opacity", "logoAlpha",
                 "timerBorderAlpha", "timerReadyAlpha", "timerEndingAlpha", "timerDownAlpha" }) do
                 d[k] = D[k]

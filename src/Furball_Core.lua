@@ -59,6 +59,8 @@ ns.CopyDefaults = CopyDefaults
 -- Power / form readers
 -------------------------------------------------------------------------------
 local POWER_MANA, POWER_ENERGY = 0, 3
+local POWER_RAGE = (Enum and Enum.PowerType and Enum.PowerType.Rage) or 1
+ns.POWER_RAGE = POWER_RAGE
 local POWER_COMBO = (Enum and Enum.PowerType and Enum.PowerType.ComboPoints) or 4
 ns.POWER_MANA, ns.POWER_ENERGY, ns.POWER_COMBO = POWER_MANA, POWER_ENERGY, POWER_COMBO
 
@@ -151,6 +153,30 @@ function ns.IsCat()
         for i = 1, (GetNumShapeshiftForms() or 0) do
             local ok, _, active, _, spellID = pcall(GetShapeshiftFormInfo, i)
             if ok and active and ns.SafeNumber(spellID) == CAT_FORM_SPELL then return true end
+        end
+    end
+    return false
+end
+
+-- Bear Form or Dire Bear Form (form IDs 5 and 8), or rage as your power.
+local BEAR_FORMS = { [5] = true, [8] = true }
+local BEAR_SPELLS = { [5487] = true, [9634] = true }
+function ns.IsBear()
+    if GetShapeshiftFormID then
+        local ok, id = pcall(GetShapeshiftFormID)
+        local n = ok and ns.SafeNumber(id)
+        if n then return BEAR_FORMS[n] == true end
+        if ok and id == nil then return false end
+    end
+    if UnitPowerType then
+        local ok, pt = pcall(UnitPowerType, "player")
+        local n = ok and ns.SafeNumber(pt)
+        if n then return n == POWER_RAGE end
+    end
+    if GetNumShapeshiftForms and GetShapeshiftFormInfo then
+        for i = 1, (GetNumShapeshiftForms() or 0) do
+            local ok, _, active, _, spellID = pcall(GetShapeshiftFormInfo, i)
+            if ok and active and BEAR_SPELLS[ns.SafeNumber(spellID) or 0] then return true end
         end
     end
     return false
