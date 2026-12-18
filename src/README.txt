@@ -1,4 +1,4 @@
-FURBALL - CLAWS & EFFECT v1.0.2
+FURBALL - CLAWS & EFFECT v1.0.3
 By Gravebear
 For WoW Forever (client 1.60.1 / Interface 16001)
 
@@ -42,7 +42,7 @@ spell, stat and gear data read outside combat. Nothing is estimated.
      paws, claws, fish bones, yarn, mice...) tinted with your colors, any size/spacing,
      vertical, reversed, gradient, a 5-point color, pulse at 5, hide at 0, on your target's
      nameplate or health bar, or anywhere you drag them.
-   - Text: any font, outline style, shadow, size, placement (or hide the numbers).
+   - Text: any font, outline style, shadow, size, placement (every number, label and key can be hidden).
    - Timers: size, spacing, side, nudge, numbers, swipe, border, zoom, hide out of combat.
    - Optional Faerie Fire timer (off by default; from your own casts only).
    - Only show when applied (Rip/Rake/Faerie Fire); Shifting Power on/off, or only when ready.

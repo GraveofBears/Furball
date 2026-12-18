@@ -83,6 +83,7 @@ ns.HELP = {
     ["Only show when applied"] = "Rip, Rake and Faerie Fire only show while they're on your target (Shifting Power has its own option). A hidden timer keeps its spot, so the row doesn't jump around. If one falls off mid-fight it stays up with the red ! until you reapply it. While the HUD is unlocked they always show so you can move them.",
     ["Shifting Power: only show when ready"] = "Shifting Power only shows when it's off cooldown and ready to use. It keeps its spot, so the row doesn't jump around. While the HUD is unlocked it always shows so you can move it.",
     ["Warning time"] = "How many seconds before Rip, Rake or Faerie Fire falls off the timer warns you: gold border, and a blink if that's on. 0 turns the warning off.",
+    ["Red ! when a bleed is down"] = "Shows a red ! on a timer when that debuff isn't on your target during a fight. Turn it off to keep just the red border.",
     ["Blink when falling off"] = "Blinks the Rip, Rake or Faerie Fire timer during its warning time, so you notice it's about to drop.",
     ["Shifting Power timer"] = "Shows the Shifting Power cooldown timer. Turn it off to hide it completely; its hotkey still works.",
     ["Click a timer to cast it"] = "Click the Rip, Rake or Shifting Power timer to cast that spell, like an action button. Only while the HUD is locked (unlocked, you drag them), and not while timers sit on a nameplate.",

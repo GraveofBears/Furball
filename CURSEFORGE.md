@@ -95,7 +95,7 @@ Each piece can go on any side, with nudge sliders and its own scale. It can show
 - They **follow your target**: a new or friendly target shows 0, and tabbing back shows that mob's points again
 - They **stretch to match your bars** by default, or sit right on **your target's nameplate**
 
-**Text:** any font, outline, shadow, size and placement, or hide the numbers completely.
+**Text:** any font, outline, shadow, size and placement. **Every number, label and key on the bars and timers can be hidden.**
 
 > **Every single setting has a little ? next to it.** Hover it to see what it does.
 

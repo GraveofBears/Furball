@@ -749,7 +749,7 @@ local function UpdateTimers()
                     f.text:SetText(numbers and string.format("%d", math.ceil(remaining)) or "")
                     SetIconBorder(f, ending and "ending" or "normal")
                 elseif t.inFight then
-                    f.text:SetText("|cffff5544!|r")
+                    f.text:SetText(intel.timerDownMark ~= false and "|cffff5544!|r" or "")
                     SetIconBorder(f, "down")
                 else
                     f.text:SetText("")

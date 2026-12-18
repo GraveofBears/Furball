@@ -2,7 +2,7 @@
 -- Saved settings are stored per character in FurballDB.
 
 FurballConfig = {
-    version = "1.0.2",
+    version = "1.0.3",
     subtitle = "Claws & Effect",
 
     -- Legacy glow defaults kept only so old saved variables don't error.
@@ -124,6 +124,7 @@ FurballConfig = {
         timerShiftOnlyReady = false, -- Shifting Power only shows when it's off cooldown
         timerWarnTime = 3,          -- seconds left when a debuff timer warns (gold border, blink)
         timerBlink = true,          -- blink during the warning time
+        timerDownMark = true,       -- red ! on a timer when its debuff is down mid-fight
         timerFF = false,            -- optional Faerie Fire timer
         timerShift = true,          -- Shifting Power timer
         timerClickCast = true,      -- clicking a timer casts its spell (secure button)
