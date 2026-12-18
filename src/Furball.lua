@@ -1251,7 +1251,7 @@ local function CreateOptionsWindow()
         pText.y = pText.y - 24
 
         Section(pText, "Placement")
-        local POS = Choices("left", "Left", "center", "Center", "right", "Right")
+        local POS = Choices("left", "Left", "center", "Center", "right", "Right", "hidden", "Hidden")
         IDropdown(pText, "Energy number", POS, "energyTextPos", LEFT)
         IDropdown(pText, "Mana number", POS, "manaTextPos", RIGHT)
         IDropdown(pText, "Labels (POISED, SHIFT READY)", Choices("center", "On the bars", "above", "Above the HUD",

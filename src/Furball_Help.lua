@@ -66,8 +66,8 @@ ns.HELP = {
     ["Outline"] = "Edge around the text: none, outline, thick outline, or a crisp pixel style.",
     ["Font size"] = "How big the HUD text is.",
     ["Drop shadow"] = "Adds a small shadow behind the text to make it easier to read.",
-    ["Energy number"] = "Where the energy number sits on the energy bar.",
-    ["Mana number"] = "Where the mana number sits on the mana bar.",
+    ["Energy number"] = "Where the energy number sits on the energy bar, or Hidden to remove it. Also used for rage in Bear Form. To hide all bar numbers at once, turn off \"Numbers on the bars\" on the HUD page.",
+    ["Mana number"] = "Where the mana number sits on the mana bar, or Hidden to remove it. To hide all bar numbers at once, turn off \"Numbers on the bars\" on the HUD page.",
     ["Labels (POISED, SHIFT READY)"] = "Where the POISED and SHIFT READY labels show: on the bars, or above or below them.",
 
     -- Timers page

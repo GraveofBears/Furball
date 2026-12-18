@@ -941,8 +941,8 @@ local function UpdateBars()
     StyleFont(manaNum, math.max(6, fsize - 1))
     for _, fs in ipairs({ energyNum, manaNum, hudText }) do fs:SetTextColor(tr, tg, tb, ta) end
     local showNums = intel.showBarText ~= false
-    energyNum:SetShown(showNums and energyBar:IsShown())
-    manaNum:SetShown(showNums and manaBar:IsShown())
+    energyNum:SetShown(showNums and intel.energyTextPos ~= "hidden" and energyBar:IsShown())
+    manaNum:SetShown(showNums and intel.manaTextPos ~= "hidden" and manaBar:IsShown())
     PlaceText(energyNum, energyBar, intel.energyTextPos)
     PlaceText(manaNum, manaBar, intel.manaTextPos)
     if energyNum:IsShown() then

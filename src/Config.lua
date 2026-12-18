@@ -79,7 +79,7 @@ FurballConfig = {
         fontName = "Friz Quadrata",
         fontOutline = "OUTLINE",    -- NONE | OUTLINE | THICKOUTLINE | MONOCHROME
         fontShadow = true,
-        energyTextPos = "left",     -- left | center | right
+        energyTextPos = "left",     -- left | center | right | hidden
         manaTextPos = "right",
         flagsTextPos = "center",    -- center | above | below
 
